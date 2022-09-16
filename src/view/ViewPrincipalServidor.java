@@ -14,7 +14,7 @@ import utils.SomenteNumeroInt;
  */
 public class ViewPrincipalServidor extends javax.swing.JFrame {
 
-    static int porta;
+    int porta = 0;
     static String ipServidor;
 
     /**
@@ -109,7 +109,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jTextFieldIP, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextFieldIPorta, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(428, 428, Short.MAX_VALUE))
+                .addGap(509, 509, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addComponent(jButtonIniciarServidor, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -143,7 +143,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(textAreaLog, javax.swing.GroupLayout.DEFAULT_SIZE, 685, Short.MAX_VALUE)
+            .addComponent(textAreaLog, javax.swing.GroupLayout.DEFAULT_SIZE, 766, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -155,7 +155,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
-                .addComponent(textAreaLog, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
+                .addComponent(textAreaLog, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -189,7 +189,6 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
             jButtonIniciarServidor.setEnabled(false);
 
             textAreaLog.append("Servidor iniciado na porta " + porta + " e no endereço de IP " + ipServidor + "-----\n");
-            textAreaLog.append("Matheus entrou...");
 
 
         } else {
@@ -198,7 +197,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonIniciarServidorActionPerformed
 
     public int getPorta(){
-        return porta;
+        return this.porta;
     }
     /**
      * @param args the command line arguments

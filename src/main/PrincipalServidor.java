@@ -21,16 +21,23 @@ public class PrincipalServidor {
     public static void main(String[] args) throws IOException, ParseException, java.text.ParseException {
 
         viewPrincipalServidor = new ViewPrincipalServidor();
-        viewPrincipalServidor.setVisible(true);
+        int portaServidor = 0;
+        
+        while (portaServidor == 0) {
+            viewPrincipalServidor.setVisible(true);
+            portaServidor = viewPrincipalServidor.getPorta();
+        }
+        
         Boolean b = viewPrincipalServidor.isActive();
+        
+        ConexaoSocket conexaoSocket = new ConexaoSocket();
+        conexaoSocket.iniciarServer(portaServidor);
+        while (b == true) {
+            if (portaServidor != 0) {
+                viewPrincipalServidor.textAreaLog.append(Integer.toString(portaServidor) + "\n");
 
-        while (b) {
-
-            if (viewPrincipalServidor.getPorta() != 0) {
-                int porta = viewPrincipalServidor.getPorta();
-                ConexaoSocket conexaoSocket = new ConexaoSocket();
-                conexaoSocket.iniciarServer(porta);
-                conexaoSocket.escutarPorta();
+                String msg = conexaoSocket.escutarPorta();
+                viewPrincipalServidor.textAreaLog.append(msg);
             }
         }
     }

@@ -19,32 +19,24 @@ import java.util.logging.Logger;
  * @author matheus
  */
 public class ConexaoSocket {
+
     private static Socket socket;
     private static ServerSocket serverSocket;
     private static PrintWriter mensagemDados;
-    
 
-      
-        
-     public void iniciarServer(int porta) throws IOException, ParseException{     
+    public void iniciarServer(int porta) throws IOException, ParseException {
         serverSocket = new ServerSocket(porta);
         serverSocket.setReuseAddress(true);
-       
-     }     
-        
-            
-    public void escutarPorta() throws IOException{
-         while(true){
-             try {
-                 recebeDados();
-             } catch (ParseException ex) {
-                 Logger.getLogger(ConexaoSocket.class.getName()).log(Level.SEVERE, null, ex);
-             }
-        }
-        
+
     }
 
-    public static void recebeDados() throws IOException, ParseException, java.text.ParseException {
+    public String escutarPorta() throws IOException, ParseException {
+
+        String retorno = recebeDados();
+        return retorno;
+    }
+
+    public static String recebeDados() throws IOException, ParseException, java.text.ParseException {
 
         socket = serverSocket.accept();
         String clienteIp = socket.getInetAddress().getHostAddress();
@@ -52,10 +44,9 @@ public class ConexaoSocket {
 
         InputStreamReader in = new InputStreamReader(socket.getInputStream());
         BufferedReader br = new BufferedReader(in);
-        String mensagem = br.readLine();
+        //String mensagem = br.readLine();
+        return "server ok";
 
-   
-        
     }
 
     public static void enviaDados(String msg) throws IOException {
