@@ -58,6 +58,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
         textAreaLog = new java.awt.TextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Servidor");
 
         jTextFieldIP.setEditable(false);
         jTextFieldIP.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));

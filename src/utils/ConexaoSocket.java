@@ -4,8 +4,10 @@
  */
 package utils;
 
+import controller.ControllerServidor;
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
@@ -23,6 +25,8 @@ public class ConexaoSocket {
     private static Socket socket;
     private static ServerSocket serverSocket;
     private static PrintWriter mensagemDados;
+    private static ControllerServidor controllerServer;
+    private static InputStream inputStream;
 
     public void iniciarServer(int porta) throws IOException, ParseException {
         serverSocket = new ServerSocket(porta);
@@ -30,22 +34,25 @@ public class ConexaoSocket {
 
     }
 
-    public String escutarPorta() throws IOException, ParseException {
-
+    public String escutarPorta() throws IOException, ParseException, org.json.simple.parser.ParseException {
         String retorno = recebeDados();
         return retorno;
     }
 
-    public static String recebeDados() throws IOException, ParseException, java.text.ParseException {
+    public static String recebeDados() throws IOException, ParseException, java.text.ParseException, org.json.simple.parser.ParseException {
 
         socket = serverSocket.accept();
         String clienteIp = socket.getInetAddress().getHostAddress();
-        System.out.println(clienteIp + " Conectou neste momento---");
-
-        InputStreamReader in = new InputStreamReader(socket.getInputStream());
-        BufferedReader br = new BufferedReader(in);
-        //String mensagem = br.readLine();
-        return "server ok";
+        inputStream = socket.getInputStream();
+        
+        byte[] bytes = new byte[2000];
+        int data = inputStream.read(bytes);
+        String mensagem = new String(bytes, 0 , data);
+        System.out.println(mensagem);
+        
+        controllerServer = new ControllerServidor();
+        String resposta = controllerServer.dadosCliente(mensagem);
+        return resposta + " conectou neste momento -----\n";
 
     }
 

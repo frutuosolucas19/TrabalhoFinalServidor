@@ -15,10 +15,9 @@ import view.ViewPrincipalServidor;
  */
 public class PrincipalServidor {
 
-    private static String msgLog;
     private static ViewPrincipalServidor viewPrincipalServidor;
 
-    public static void main(String[] args) throws IOException, ParseException, java.text.ParseException {
+    public static void main(String[] args) throws IOException, ParseException, java.text.ParseException, org.json.simple.parser.ParseException {
 
         viewPrincipalServidor = new ViewPrincipalServidor();
         int portaServidor = 0;
@@ -34,7 +33,6 @@ public class PrincipalServidor {
         conexaoSocket.iniciarServer(portaServidor);
         while (b == true) {
             if (portaServidor != 0) {
-                viewPrincipalServidor.textAreaLog.append(Integer.toString(portaServidor) + "\n");
 
                 String msg = conexaoSocket.escutarPorta();
                 viewPrincipalServidor.textAreaLog.append(msg);
