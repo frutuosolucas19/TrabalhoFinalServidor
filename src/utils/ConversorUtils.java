@@ -12,12 +12,22 @@ import javax.swing.text.PlainDocument;
  *
  * @author matheus
  */
-public class SomenteNumeroInt extends PlainDocument{
+public class ConversorUtils extends PlainDocument{
 
     @Override
     public void insertString(int offs, String str, AttributeSet a) throws BadLocationException {
         super.insertString(offs, str.replaceAll("[^0-9]", ""), a); 
-    }   
+    }
+    
+    public static byte[] intToByteArray(int a)
+    {
+        byte[] ret = new byte[4];
+        ret[0] = (byte) (a & 0xFF);
+        ret[1] = (byte) ((a >> 8) & 0xFF);
+        ret[2] = (byte) ((a >> 16) & 0xFF);
+        ret[3] = (byte) ((a >> 24) & 0xFF);
+        return ret;
+    }
     
 }
 

@@ -58,15 +58,15 @@
                   </Group>
                   <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="jTextFieldIP" alignment="0" min="-2" pref="179" max="-2" attributes="0"/>
-                      <Component id="jTextFieldIPorta" alignment="0" min="-2" pref="35" max="-2" attributes="0"/>
+                      <Component id="jTextFieldIP" min="-2" pref="179" max="-2" attributes="0"/>
+                      <Component id="jTextFieldPorta" min="-2" pref="78" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace min="518" pref="509" max="32767" attributes="0"/>
+                  <EmptySpace max="32767" attributes="0"/>
               </Group>
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                   <Component id="jButtonIniciarServidor" min="-2" pref="143" max="-2" attributes="0"/>
-                  <EmptySpace max="32767" attributes="0"/>
+                  <EmptySpace pref="390" max="32767" attributes="0"/>
                   <Component id="jButtonFecharServidor" min="-2" pref="154" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
               </Group>
@@ -83,7 +83,7 @@
                   <EmptySpace min="-2" pref="13" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="jLabelIPorta" alignment="0" min="-2" max="-2" attributes="0"/>
-                      <Component id="jTextFieldIPorta" alignment="0" min="-2" max="-2" attributes="0"/>
+                      <Component id="jTextFieldPorta" alignment="0" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="30" pref="30" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
@@ -116,7 +116,7 @@
             <Property name="text" type="java.lang.String" value="IP:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="jTextFieldIPorta">
+        <Component class="javax.swing.JTextField" name="jTextFieldPorta">
           <Properties>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Text Cursor"/>
@@ -124,7 +124,7 @@
             <Property name="name" type="java.lang.String" value="127.0.0.1" noResource="true"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTextFieldIPortaActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTextFieldPortaActionPerformed"/>
           </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabelIPorta">

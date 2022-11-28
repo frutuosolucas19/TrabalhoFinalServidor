@@ -14,14 +14,31 @@ import org.json.simple.parser.ParseException;
  */
 public class ConversorJSON {
 
+    public String retornaOperacao(String mensagem) throws ParseException {
+        JSONObject jsonObjeto;
+        JSONParser parser = new JSONParser();
+        jsonObjeto = (JSONObject) parser.parse(mensagem);
+
+        String operacao = (String) jsonObjeto.get("operacao");
+
+        if (operacao != null) {
+            return operacao;
+        } else {
+            return "";
+        }
+    }
+    
     public String retornaNomeJogador(String mensagem) throws ParseException {
         JSONObject jsonObjeto;
         JSONParser parser = new JSONParser();
         jsonObjeto = (JSONObject) parser.parse(mensagem);
 
-        String nomeJogador = (String) jsonObjeto.get("nomeJogador");
+        String nomeJogador = (String) jsonObjeto.get("nome");
 
-        return nomeJogador;
+        if (nomeJogador != null) {
+            return nomeJogador;
+        } else {
+            return "";
+        }
     }
-
 }

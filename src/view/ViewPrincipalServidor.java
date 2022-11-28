@@ -6,15 +6,16 @@ package view;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import utils.SomenteNumeroInt;
+import utils.ConversorUtils;
+import controller.Observer.InterfaceServidor;
 
 /**
  *
  * @author matheus
  */
-public class ViewPrincipalServidor extends javax.swing.JFrame {
+public class ViewPrincipalServidor extends javax.swing.JFrame implements InterfaceServidor{
 
-    int porta = 0;
+    int porta = -1;
     static String ipServidor;
 
     /**
@@ -22,10 +23,12 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
      */
     public ViewPrincipalServidor() {
         initComponents();
-        jTextFieldIPorta.setDocument(new SomenteNumeroInt());
+        //Define um documento no jTextFieldPorta para sempre pegar números inteiros positivos
+        jTextFieldPorta.setDocument(new ConversorUtils());
+        //Pega o ip da máquina que o servidor está executando e seta no jTextFieldIP 
         getIP();
     }
-    
+
     public void getIP() {
         InetAddress ip;
 
@@ -36,7 +39,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
         } catch (UnknownHostException e) {
             e.printStackTrace();
         }
-       
+
     }
 
     /**
@@ -51,7 +54,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jTextFieldIP = new javax.swing.JTextField();
         jLabelIP = new javax.swing.JLabel();
-        jTextFieldIPorta = new javax.swing.JTextField();
+        jTextFieldPorta = new javax.swing.JTextField();
         jLabelIPorta = new javax.swing.JLabel();
         jButtonFecharServidor = new javax.swing.JButton();
         jButtonIniciarServidor = new javax.swing.JButton();
@@ -72,11 +75,11 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
         jLabelIP.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabelIP.setText("IP:");
 
-        jTextFieldIPorta.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
-        jTextFieldIPorta.setName("127.0.0.1"); // NOI18N
-        jTextFieldIPorta.addActionListener(new java.awt.event.ActionListener() {
+        jTextFieldPorta.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
+        jTextFieldPorta.setName("127.0.0.1"); // NOI18N
+        jTextFieldPorta.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextFieldIPortaActionPerformed(evt);
+                jTextFieldPortaActionPerformed(evt);
             }
         });
 
@@ -109,12 +112,12 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
                 .addGap(5, 5, 5)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jTextFieldIP, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextFieldIPorta, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(509, 509, Short.MAX_VALUE))
+                    .addComponent(jTextFieldPorta, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addComponent(jButtonIniciarServidor, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 390, Short.MAX_VALUE)
                 .addComponent(jButtonFecharServidor, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(39, 39, 39))
         );
@@ -128,7 +131,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
                 .addGap(13, 13, 13)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabelIPorta)
-                    .addComponent(jTextFieldIPorta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextFieldPorta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonIniciarServidor, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -167,18 +170,18 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
 
     }//GEN-LAST:event_jTextFieldIPActionPerformed
 
-    private void jTextFieldIPortaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldIPortaActionPerformed
+    private void jTextFieldPortaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldPortaActionPerformed
 
-    }//GEN-LAST:event_jTextFieldIPortaActionPerformed
+    }//GEN-LAST:event_jTextFieldPortaActionPerformed
 
     private void jButtonFecharServidorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFecharServidorActionPerformed
         System.exit(0);
     }//GEN-LAST:event_jButtonFecharServidorActionPerformed
 
     private void jButtonIniciarServidorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonIniciarServidorActionPerformed
-        String portaStg = jTextFieldIPorta.getText();
+        String portaStg = jTextFieldPorta.getText();
 
-        if (!"0".equals(portaStg) && !"".equals(portaStg)) {
+        if (!"".equals(portaStg)) {
 
             try {
                 porta = Integer.parseInt(portaStg);
@@ -186,20 +189,26 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
                 e.printStackTrace();
             }
 
-            jTextFieldIPorta.setEditable(false);
+            jTextFieldPorta.setEditable(false);
             jButtonIniciarServidor.setEnabled(false);
-
-            textAreaLog.append("Servidor iniciado na porta " + porta + " e no endereço de IP " + ipServidor + "-----\n");
-
+            textAreaLog.append("------------------------------------------------------------------------------------------------------\n");
+            textAreaLog.append("Servidor iniciado na porta " + porta + " e no endereço de IP " + ipServidor + "\n");
+            textAreaLog.append("------------------------------------------------------------------------------------------------------\n");
 
         } else {
             textAreaLog.append("Por favor digite um número de porta válido\n");
         }
     }//GEN-LAST:event_jButtonIniciarServidorActionPerformed
 
-    public int getPorta(){
+    public int getPorta() {
         return this.porta;
     }
+    
+    @Override
+    public void atualizaLog(String mensagem){
+        textAreaLog.append(mensagem);
+    }
+
     /**
      * @param args the command line arguments
      */
@@ -229,7 +238,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-       /* java.awt.EventQueue.invokeLater(new Runnable() {
+ /* java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new ViewPrincipalServidor().setVisible(true);
                 if(porta == 32){
@@ -246,7 +255,7 @@ public class ViewPrincipalServidor extends javax.swing.JFrame {
     private javax.swing.JLabel jLabelIPorta;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField jTextFieldIP;
-    private javax.swing.JTextField jTextFieldIPorta;
+    private javax.swing.JTextField jTextFieldPorta;
     public java.awt.TextArea textAreaLog;
     // End of variables declaration//GEN-END:variables
 }
