@@ -29,7 +29,7 @@ public class ControllerDadosJogadores implements InterfaceJogador{
     public void addJogador(ControllerJogador conJogador) throws IOException{
         System.out.println("Adicionando jogador à lista");
         conJogadores.add(conJogador);
-        conectarNovoJogador(conJogador);
+        localizacaoJogador(conJogador);
         buscarJogadores(conJogador);
     }
     
@@ -51,12 +51,12 @@ public class ControllerDadosJogadores implements InterfaceJogador{
         }
     }
     
-    private void conectarNovoJogador(ControllerJogador conJogador) throws IOException{
-        System.out.println("Conectando novo jogador na partida");
+    private void localizacaoJogador(ControllerJogador conJogador) throws IOException{
+        System.out.println("Enviando localização do jogador");
         JSONObject json = new JSONObject();
         try {
             json.put("id", conJogador.getNomeJogador());
-            json.put("operacao", "novoJogador");
+            json.put("operacao", "localizacaoJogador");
             JSONObject pos = new JSONObject();
             synchronized (conJogador.jogadorPosicao) {
                 pos.put("X", conJogador.jogadorPosicao.x);
