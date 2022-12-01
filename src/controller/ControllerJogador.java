@@ -17,6 +17,7 @@ import view.ViewPrincipalServidor;
 import java.text.ParseException;
 import controller.Observer.InterfaceJogador;
 import controller.Observer.InterfaceServidor;
+import utils.ConversorJSON;
 import utils.TempoUtils;
 
 /**
@@ -36,29 +37,32 @@ public class ControllerJogador extends Thread {
     private ControllerServidor conServidor;
     private String nomeCliente;
     private TempoUtils tempo = new TempoUtils();
+    private ConversorJSON conversorJson;
 
 
     /*Construtor responsável por instanciar e vincular cada instância. Responsável também em pegar o nome do Jogador
     que o cliente enviou e atribuir na variável nome e também iniciar a Thread para ficar recebendo a posição do cliente*/
-    public ControllerJogador(Socket socket, ControllerDadosJogadores conDadosJogadores, ViewPrincipalServidor viewPrincipalServidor) throws IOException, ParseException, org.json.simple.parser.ParseException {
+    public ControllerJogador(Socket socket, ControllerDadosJogadores conDadosJogadores, ViewPrincipalServidor viewPrincipalServidor) throws IOException, ParseException, org.json.simple.parser.ParseException, InterruptedException {
         this.socket = socket;
         this.interfaceJogador = conDadosJogadores;
         this.interfaceServidor = viewPrincipalServidor;
         jogadorPosicao = new JogadorPosicao();
         jogadorRotacao = new JogadorRotacao();
         conServidor = new ControllerServidor();
+        conversorJson = new ConversorJSON();
         //Recebe os dados que o cliente enviou ao servidor
         nomeCliente = conServidor.dadosCliente(recebeDados());
         //O id recebeu o nome que o cliente definiu lá na tela da Unity
         this.id = nomeCliente;
         nomeCliente += " conectou neste momento";
         //Notifica para atualizar o Log do servidor conforme o nome do cliente que veio da Unity
-        //notificarAtualizarLog(respostaCliente + "\n");
         interfaceServidor.atualizaLog("[" + tempo.retornaTempo() + "] " + nomeCliente + "\n");
-        //Envia dados de volta ao cliente para atualizar o chat do cliente
-        enviaDados(nomeCliente);
         //Cria as coordenadas para o jogador nascer no mapa
         posicaoComeco();
+        //Envia dados de volta ao cliente para atualizar o chat do cliente
+        nomeCliente = conversorJson.retornaChatJSON(nomeCliente, id);
+        interfaceJogador.dadosJogador(ControllerJogador.this, nomeCliente);
+        //enviaDados(nomeCliente);
         //Inicia a Thread do Jogador
         this.start();
     }
@@ -86,6 +90,7 @@ public class ControllerJogador extends Thread {
     }
 
     public void enviaDados(String msg) throws IOException {
+        System.out.println("Enviando mensagem para o cliente: " + msg);
         outputStream = socket.getOutputStream();
         try {
             byte[] bytes = msg.getBytes();
@@ -104,7 +109,7 @@ public class ControllerJogador extends Thread {
         byte[] bytes = new byte[1024];
         int data = inputStream.read(bytes);
         String mensagem = new String(bytes, 0, data);
-        System.out.println(mensagem);
+        System.out.println("Mensagem recebida do cliente: " + mensagem);
 
         return mensagem;
 
@@ -129,7 +134,7 @@ public class ControllerJogador extends Thread {
 
                 if (data != -1) {
                     String string = new String(bytes, 0, data);
-                    System.out.println(string);
+                    System.out.println("Mensagem recebida do cliente: " + string);
                     JSONObject jsonObject = new JSONObject(string);
                     operacaoCliente = jsonObject.optString("operacao");
                     if ("mover".equals(operacaoCliente)) {
@@ -147,10 +152,15 @@ public class ControllerJogador extends Thread {
                         interfaceJogador.dadosJogador(ControllerJogador.this, string);
 
                     } else if ("chat".equals(operacaoCliente)) {
-                        System.out.println("Mensagem chat");
+                        interfaceJogador.dadosJogador(ControllerJogador.this, string);
 
                     } else if ("sair".equals(operacaoCliente)) {
+                        interfaceJogador.dadosJogador(ControllerJogador.this, string);
+                        String chatSair = conversorJson.retornaChatJSON(id + " se desconectou da partida", id);
+                        interfaceJogador.dadosJogador(ControllerJogador.this, chatSair);
                         socket.close();
+                        outputStream.close();
+                        inputStream.close();
                         interfaceJogador.removeJogador(ControllerJogador.this);
                     }
                 }

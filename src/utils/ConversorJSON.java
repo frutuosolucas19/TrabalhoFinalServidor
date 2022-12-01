@@ -13,6 +13,7 @@ import org.json.simple.parser.ParseException;
  * @author matheus
  */
 public class ConversorJSON {
+    private TempoUtils tempo = new TempoUtils();
 
     public String retornaOperacao(String mensagem) throws ParseException {
         JSONObject jsonObjeto;
@@ -40,5 +41,15 @@ public class ConversorJSON {
         } else {
             return "";
         }
+    }
+    
+    public String retornaChatJSON(String chat, String id) {
+
+        JSONObject jsonChat = new JSONObject();
+        jsonChat.put("operacao", "chat");
+        jsonChat.put("id", id);
+        jsonChat.put("mensagemChat", tempo.retornaTempo() + ": " + chat);
+
+        return jsonChat.toJSONString();
     }
 }

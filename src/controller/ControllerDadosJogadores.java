@@ -29,6 +29,7 @@ public class ControllerDadosJogadores implements InterfaceJogador{
     public void addJogador(ControllerJogador conJogador) throws IOException{
         System.out.println("Adicionando jogador à lista");
         conJogadores.add(conJogador);
+        imprimeLista();
         localizacaoJogador(conJogador);
         buscarJogadores(conJogador);
     }
@@ -42,10 +43,10 @@ public class ControllerDadosJogadores implements InterfaceJogador{
         }
     }
     
-    public void enviarDadosJogador(ControllerJogador conJogador, String dado) throws IOException{
-        System.out.println("Enviando informações dos jogadores");
+    public synchronized void enviarDadosJogador(ControllerJogador conJogador, String dado) throws IOException{
         for(ControllerJogador cJ : conJogadores){
             if(cJ != conJogador) {
+                //System.out.println("Enviando mensagem para o cliente: " + dado);
                 cJ.enviaDados(dado);
             }
         }
@@ -84,8 +85,8 @@ public class ControllerDadosJogadores implements InterfaceJogador{
             if(cJ != conJogador) {
                 JSONObject json = new JSONObject();
                 try {
-                    json.put("id", conJogador.getNomeJogador());
-                    json.put("operacao", "novoJogador");
+                    json.put("id", cJ.getNomeJogador());
+                    json.put("operacao", "localizacaoJogador");
                     JSONObject pos = new JSONObject();
                         pos.put("X", cJ.jogadorPosicao.x);
                         pos.put("Y", cJ.jogadorPosicao.y);
@@ -107,7 +108,11 @@ public class ControllerDadosJogadores implements InterfaceJogador{
         }
     }
     
-    
+    public void imprimeLista(){
+        for(ControllerJogador cJ : conJogadores){
+            System.out.println(cJ);
+    }
+    }
     
     @Override
     public void removeJogador(ControllerJogador conJogador){

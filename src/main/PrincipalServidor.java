@@ -20,7 +20,7 @@ public class PrincipalServidor {
 
     private static ViewPrincipalServidor viewPrincipalServidor;
 
-    public static void main(String[] args) throws IOException, ParseException, java.text.ParseException, org.json.simple.parser.ParseException {
+    public static void main(String[] args) throws IOException, ParseException, java.text.ParseException, org.json.simple.parser.ParseException, InterruptedException {
         ControllerDadosJogadores conDadosJogadores = new ControllerDadosJogadores();
         viewPrincipalServidor = new ViewPrincipalServidor();
         int portaServidor = -1;

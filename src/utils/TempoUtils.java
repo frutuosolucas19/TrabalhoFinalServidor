@@ -23,7 +23,7 @@ public class TempoUtils{
                 horas = data.get(Calendar.HOUR_OF_DAY);
                 minutos = data.get(Calendar.MINUTE);
                 segundos = data.get(Calendar.SECOND);
-                System.out.println(horas + ":" + minutos + ":" + segundos);
+                //System.out.println(horas + ":" + minutos + ":" + segundos);
                 retornoTempo = horas + ":" + minutos + ":" + segundos;
                 return retornoTempo;
         }
