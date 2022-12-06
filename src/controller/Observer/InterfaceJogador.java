@@ -1,18 +1,17 @@
-    /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package controller.Observer;
 
 import controller.ControllerJogador;
+import java.util.List;
 
 /**
  *
- * @author matheus
+ * @author Matheus e Lucas
  */
 public interface InterfaceJogador {
     
     public void dadosJogador(ControllerJogador conJogador, String dado);
     
     public void removeJogador(ControllerJogador conJogador);
+    
+    public List<ControllerJogador> getConJogadores();
 }

@@ -1,20 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
 /**
  *
- * @author matheus
+ * @author Matheus e Lucas
  */
 public class JogadorRotacao {
+
     public String x;
     public String y;
     public String z;
     public String w;
 
-    public JogadorRotacao(){
+    public JogadorRotacao() {
         x = "0";
         y = "0";
         z = "0";

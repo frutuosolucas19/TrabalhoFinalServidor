@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controller;
 
 import org.json.simple.parser.ParseException;
@@ -9,7 +5,7 @@ import utils.ConversorJSON;
 
 /**
  *
- * @author matheus
+ * @author Matheus e Lucas
  */
 public class ControllerServidor {
 

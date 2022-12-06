@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controller;
 
 import java.io.IOException;
@@ -12,17 +8,17 @@ import model.JogadorPosicao;
 import model.JogadorRotacao;
 import org.json.JSONException;
 import org.json.JSONObject;
-import static utils.ConversorUtils.intToByteArray;
 import view.ViewPrincipalServidor;
 import java.text.ParseException;
 import controller.Observer.InterfaceJogador;
 import controller.Observer.InterfaceServidor;
 import utils.ConversorJSON;
+import utils.ConversorUtils;
 import utils.TempoUtils;
 
 /**
  *
- * @author matheus
+ * @author Matheus e Lucas
  */
 public class ControllerJogador extends Thread {
 
@@ -35,9 +31,9 @@ public class ControllerJogador extends Thread {
     private OutputStream outputStream;
     private InputStream inputStream;
     private ControllerServidor conServidor;
-    private String nomeCliente;
     private TempoUtils tempo = new TempoUtils();
     private ConversorJSON conversorJson;
+    private ConversorUtils conversorUtils;
 
 
     /*Construtor responsável por instanciar e vincular cada instância. Responsável também em pegar o nome do Jogador
@@ -45,13 +41,14 @@ public class ControllerJogador extends Thread {
     public ControllerJogador(Socket socket, ControllerDadosJogadores conDadosJogadores, ViewPrincipalServidor viewPrincipalServidor) throws IOException, ParseException, org.json.simple.parser.ParseException, InterruptedException {
         this.socket = socket;
         this.interfaceJogador = conDadosJogadores;
-        this.interfaceServidor = viewPrincipalServidor;
+        interfaceServidor = viewPrincipalServidor;
         jogadorPosicao = new JogadorPosicao();
         jogadorRotacao = new JogadorRotacao();
         conServidor = new ControllerServidor();
         conversorJson = new ConversorJSON();
+        conversorUtils = new ConversorUtils();
         //Recebe os dados que o cliente enviou ao servidor
-        nomeCliente = conServidor.dadosCliente(recebeDados());
+        String nomeCliente = conServidor.dadosCliente(recebeDados());
         //O id recebeu o nome que o cliente definiu lá na tela da Unity
         this.id = nomeCliente;
         nomeCliente += " conectou neste momento";
@@ -60,9 +57,8 @@ public class ControllerJogador extends Thread {
         //Cria as coordenadas para o jogador nascer no mapa
         posicaoComeco();
         //Envia dados de volta ao cliente para atualizar o chat do cliente
-        nomeCliente = conversorJson.retornaChatJSON(nomeCliente, id);
-        interfaceJogador.dadosJogador(ControllerJogador.this, nomeCliente);
-        //enviaDados(nomeCliente);
+        String retornoClientes = conversorJson.retornaChatJSON(" conectou neste momento", id);
+        interfaceJogador.dadosJogador(ControllerJogador.this, retornoClientes);
         //Inicia a Thread do Jogador
         this.start();
     }
@@ -94,7 +90,7 @@ public class ControllerJogador extends Thread {
         outputStream = socket.getOutputStream();
         try {
             byte[] bytes = msg.getBytes();
-            byte[] bytesSize = intToByteArray(msg.length());
+            byte[] bytesSize = conversorUtils.intToByteArray(msg.length());
             outputStream.write(bytesSize, 0, 4);
             outputStream.write(bytes, 0, bytes.length);
             outputStream.flush();
@@ -104,7 +100,7 @@ public class ControllerJogador extends Thread {
     }
 
     public String recebeDados() throws IOException, ParseException, java.text.ParseException, org.json.simple.parser.ParseException {
-        
+
         inputStream = socket.getInputStream();
         byte[] bytes = new byte[1024];
         int data = inputStream.read(bytes);
@@ -119,7 +115,6 @@ public class ControllerJogador extends Thread {
         return id;
     }
 
-    //private class ReadThread extends Thread {
     @Override
     public void run() {
         super.run();
@@ -127,7 +122,7 @@ public class ControllerJogador extends Thread {
         String operacaoCliente;
 
         while (!socket.isClosed()) {
-            
+
             try {
                 inputStream = socket.getInputStream();
                 int data = inputStream.read(bytes);
@@ -154,9 +149,12 @@ public class ControllerJogador extends Thread {
                     } else if ("chat".equals(operacaoCliente)) {
                         interfaceJogador.dadosJogador(ControllerJogador.this, string);
 
+                    } else if ("listaJogadores".equals(operacaoCliente)) {
+                        enviaDados(conversorJson.retornaListaJogadoresJSON(interfaceJogador.getConJogadores(), id));
+
                     } else if ("sair".equals(operacaoCliente)) {
                         interfaceJogador.dadosJogador(ControllerJogador.this, string);
-                        String chatSair = conversorJson.retornaChatJSON(id + " se desconectou da partida", id);
+                        String chatSair = conversorJson.retornaChatJSON(" se desconectou da partida", id);
                         interfaceJogador.dadosJogador(ControllerJogador.this, chatSair);
                         socket.close();
                         outputStream.close();
@@ -175,5 +173,5 @@ public class ControllerJogador extends Thread {
         System.out.println(id + " desconectou");
         interfaceServidor.atualizaLog("[" + tempo.retornaTempo() + "] " + id + " desconectou do servidor\n");
     }
-    //}
+
 }

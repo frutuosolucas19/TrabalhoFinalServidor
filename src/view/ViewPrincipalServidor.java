@@ -1,19 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package view;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import utils.ConversorUtils;
 import controller.Observer.InterfaceServidor;
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import utils.ConexaoSocket;
 
 /**
  *
- * @author matheus
+ * @author Matheus e Lucas
  */
-public class ViewPrincipalServidor extends javax.swing.JFrame implements InterfaceServidor{
+public class ViewPrincipalServidor extends javax.swing.JFrame implements InterfaceServidor {
 
     int porta = -1;
     static String ipServidor;
@@ -175,7 +175,12 @@ public class ViewPrincipalServidor extends javax.swing.JFrame implements Interfa
     }//GEN-LAST:event_jTextFieldPortaActionPerformed
 
     private void jButtonFecharServidorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFecharServidorActionPerformed
-        System.exit(0);
+        try {
+            ConexaoSocket.getInstance().fecharSocket();
+            System.exit(0);
+        } catch (IOException ex) {
+            Logger.getLogger(ViewPrincipalServidor.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }//GEN-LAST:event_jButtonFecharServidorActionPerformed
 
     private void jButtonIniciarServidorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonIniciarServidorActionPerformed
@@ -203,50 +208,15 @@ public class ViewPrincipalServidor extends javax.swing.JFrame implements Interfa
     public int getPorta() {
         return this.porta;
     }
-    
+
     @Override
-    public void atualizaLog(String mensagem){
+    public void atualizaLog(String mensagem) {
         textAreaLog.append(mensagem);
     }
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(ViewPrincipalServidor.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(ViewPrincipalServidor.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(ViewPrincipalServidor.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(ViewPrincipalServidor.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-        //</editor-fold>
-
-        /* Create and display the form */
- /* java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new ViewPrincipalServidor().setVisible(true);
-                if(porta == 32){
-                System.out.println("teste");
-                }
-            }
-        });*/
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonFecharServidor;
