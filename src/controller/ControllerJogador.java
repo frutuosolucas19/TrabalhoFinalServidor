@@ -12,6 +12,9 @@ import view.ViewPrincipalServidor;
 import java.text.ParseException;
 import controller.Observer.InterfaceJogador;
 import controller.Observer.InterfaceServidor;
+import java.net.SocketException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import utils.ConversorJSON;
 import utils.ConversorUtils;
 import utils.TempoUtils;
@@ -34,13 +37,16 @@ public class ControllerJogador extends Thread {
     private TempoUtils tempo = new TempoUtils();
     private ConversorJSON conversorJson;
     private ConversorUtils conversorUtils;
+    long timer1 = 0l;
+    long timer2 = 0l;
 
 
     /*Construtor responsável por instanciar e vincular cada instância. Responsável também em pegar o nome do Jogador
     que o cliente enviou e atribuir na variável nome e também iniciar a Thread para ficar recebendo a posição do cliente*/
     public ControllerJogador(Socket socket, ControllerDadosJogadores conDadosJogadores, ViewPrincipalServidor viewPrincipalServidor) throws IOException, ParseException, org.json.simple.parser.ParseException, InterruptedException {
         this.socket = socket;
-        this.interfaceJogador = conDadosJogadores;
+        this.socket.setTcpNoDelay(true);
+        interfaceJogador = conDadosJogadores;
         interfaceServidor = viewPrincipalServidor;
         jogadorPosicao = new JogadorPosicao();
         jogadorRotacao = new JogadorRotacao();
@@ -120,12 +126,15 @@ public class ControllerJogador extends Thread {
         super.run();
         byte[] bytes = new byte[1024];
         String operacaoCliente;
+        int data;
+        
 
         while (!socket.isClosed()) {
-
             try {
+                
+                
                 inputStream = socket.getInputStream();
-                int data = inputStream.read(bytes);
+                data = inputStream.read(bytes);
 
                 if (data != -1) {
                     String string = new String(bytes, 0, data);
@@ -172,6 +181,23 @@ public class ControllerJogador extends Thread {
         }
         System.out.println(id + " desconectou");
         interfaceServidor.atualizaLog("[" + tempo.retornaTempo() + "] " + id + " desconectou do servidor\n");
+    }
+    
+    public void definirTempoLimite() throws IOException{
+        Boolean opcao = true;
+        while(opcao == true){
+             if((timer1 - timer2) == 20000l){
+                    expulsarJogador();
+                }
+        }
+    }
+
+    public void expulsarJogador() throws IOException {
+            enviaDados(conversorJson.retornaExpulsarJSON(id));
+            String chatSair = conversorJson.retornaChatJSON(" se desconectou da partida", id);
+            interfaceJogador.dadosJogador(ControllerJogador.this, chatSair);
+            interfaceJogador.removeJogador(ControllerJogador.this);
+                  
     }
 
 }

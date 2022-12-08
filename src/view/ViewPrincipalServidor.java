@@ -175,12 +175,9 @@ public class ViewPrincipalServidor extends javax.swing.JFrame implements Interfa
     }//GEN-LAST:event_jTextFieldPortaActionPerformed
 
     private void jButtonFecharServidorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFecharServidorActionPerformed
-        try {
-            ConexaoSocket.getInstance().fecharSocket();
+
             System.exit(0);
-        } catch (IOException ex) {
-            Logger.getLogger(ViewPrincipalServidor.class.getName()).log(Level.SEVERE, null, ex);
-        }
+       
     }//GEN-LAST:event_jButtonFecharServidorActionPerformed
 
     private void jButtonIniciarServidorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonIniciarServidorActionPerformed

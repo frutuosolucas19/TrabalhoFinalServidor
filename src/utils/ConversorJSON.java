@@ -31,6 +31,7 @@ public class ConversorJSON {
             rot.put("W", jogadorRotacao.w);
             json.put("rotacao", rot);
     }*/
+    
     public String retornaOperacao(String mensagem) throws ParseException {
         JSONObject jsonObjeto;
         JSONParser parser = new JSONParser();
@@ -79,6 +80,14 @@ public class ConversorJSON {
         }
         jsonLista.put("stringLista", stringLista);
         return jsonLista.toJSONString();
+    }
+    
+    public String retornaExpulsarJSON(String id){
+        JSONObject jsonChat = new JSONObject();
+        jsonChat.put("operacao", "expulsar");
+        jsonChat.put("id", id);
+
+        return jsonChat.toJSONString();
     }
 
 }
